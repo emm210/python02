@@ -7,27 +7,33 @@ def garden_operations():
     print("Testing ZeroDivisionError...")
     try:
         10 / 0
-    except ZeroDivisionError:
-        print("Caught ZeroDivisionError: division by zero\n")
+    except ZeroDivisionError as e:
+        print(f"Caught ZeroDivisionError: {e}\n")
     print("Testing FileNotFoundError...")
     try:
-        open("missing.txt")
-    except  FileNotFoundError:
-         print("Caught FileNotFoundError: No such file 'missing.txt'\n")
+        filename = "missing.txt"
+        open(filename)
+    except FileNotFoundError:
+        print(f"Caught FileNotFoundError: No such file '{filename}'\n")
     print("Testing KeyError...")
     try:
         data = {"name": "Rose", "age": 25}
-        print(data["height"])
-    except  KeyError:
-        print("Caught KeyError: 'missing key'")
+        print(data["missing_plant"])
+    except KeyError as e:
+        print(f"Caught KeyError: {e}")
+
 
 def test_error_types():
-    print("=== Garden Error Types Demo ===\n")
     garden_operations()
     print("\n")
     print("Testing multiple errors together...")
-    print("Caught an error, but program continues!")
+    try:
+        open("data.txt")
+    except (ValueError, FileNotFoundError, ZeroDivisionError, KeyError):
+        print("Caught an error, but program continues!")
     print()
-    print("All error types tested successfully!")
 
+
+print("=== Garden Error Types Demo ===\n")
 test_error_types()
+print("All error types tested successfully!")
